@@ -14,13 +14,13 @@ public class Main {
         Event l3 = new Event("L3", 30, 10, 12);
         System.out.println(l3);
 
-        Room a = new Room("401",30,RoomType.COMPUTER_LAB);
-        System.out.println(a);
-        Room b = new Room("403",30,RoomType.COMPUTER_LAB);
-        System.out.println(b);
-        Room c = new Room("405",30,RoomType.COMPUTER_LAB);
-        System.out.println(c);
-        Room d = new Room("309",100,RoomType.LECTURE_HALL);
-        System.out.println(d);
+        Room r1 = new Room("401",30,RoomType.COMPUTER_LAB);
+        System.out.println(r1);
+        Room r2 = new Room("403",30,RoomType.COMPUTER_LAB);
+        System.out.println(r2);
+        Room r3 = new Room("405",30,RoomType.COMPUTER_LAB);
+        System.out.println(r3);
+        Room r4 = new Room("309",100,RoomType.LECTURE_HALL);
+        System.out.println(r4);
     }
 }
