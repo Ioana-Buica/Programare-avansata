@@ -27,9 +27,14 @@ public abstract class Node implements Comparable<Node> {
     }
 
     // metoda folosita pentru Collection.sort din clasa Network
+    // verifica daca nodul la care suntem are nume
+    // daca are apeleaza functia compareTo
+    // daca nu are returneaza un nr. mai mare ca 0, 
+    // pt a fi pus la finalul listei
     @Override
     public int compareTo(Node other) {
-        return this.name.compareTo(other.name);
-        //not safe, check if name is null before
+        if(this.name != null)
+            return this.name.compareTo(other.name);
+        return 1;
     }
 }
