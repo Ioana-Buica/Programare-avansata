@@ -22,11 +22,11 @@ public class Network {
 
     public void addNode(Node node) {
         nodes.add(node);
-        Collections.sort(nodes);
     }
 
     @Override
     public String toString() {
+        Collections.sort(nodes);
         return "Network{" +
                 "nodes=" + nodes +
                 '}';
