@@ -6,7 +6,7 @@ public class Main {
         CityHall cityHall = new CityHall();
 
         // Intersection
-        var nodes = IntStream.rangeClosed(1,10)
+        Intersection[]  nodes = IntStream.rangeClosed(1,10)
                 .mapToObj(i -> new Intersection("v" + i) )
                 .toArray(Intersection[]::new);
 
@@ -89,17 +89,13 @@ public class Main {
         cityHall.setIntersectionWithAdiacentStreets(nodeList.get(8),
                 Arrays.asList(s11,s9,s12));
 
-        //System.out.println(cityHall);
+        System.out.println("\n");
+        System.out.println(edgeLinkedList);
+        System.out.println("\n");
+        System.out.println(cityHall);
+        System.out.println("\n");
+        cityHall.streetThatAreLongerAndOneIntersectionHasAtLeastThreeStreets(2);
 
-        //Collections.sort(edgeLinkedList, (c1, c2) -> String.valueOf(c1.getLength()).compareTo(String.valueOf(c2.getLength())));
-
-        HashSet<Intersection> setOfIntersection = new HashSet<>();
-        setOfIntersection.addAll(nodeList);
-
-        System.out.println(setOfIntersection);
-
-        setOfIntersection.add(nodeList.get(1));
-        System.out.println(setOfIntersection);
 
     }
 }

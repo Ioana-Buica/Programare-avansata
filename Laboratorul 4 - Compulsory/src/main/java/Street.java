@@ -51,7 +51,6 @@ public class Street {
     }
 
 
-
     @Override
     public String toString() {
         return "Street{" +
@@ -60,4 +59,5 @@ public class Street {
                 //", intersections=" + intersections +
                 '}';
     }
+
 }
