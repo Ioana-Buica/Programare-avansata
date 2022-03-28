@@ -49,15 +49,6 @@ public class Catalog implements Serializable {
                 '}';
     }
 
-
-
-
-
-
-
-
-
-
     public Item findById(String id) {
         return items.stream()
                 .filter(d -> d.getId().equals(id))

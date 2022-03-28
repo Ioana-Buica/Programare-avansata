@@ -9,11 +9,16 @@ import java.io.IOException;
 
 public abstract class LoadCommand {
     public static Catalog load(String path)
-            throws InvalidCatalogException, IOException {
+            throws InvalidCatalogException {
         ObjectMapper objectMapper = new ObjectMapper();
-        Catalog catalog = objectMapper.readValue(
-                new File(path),
-                Catalog.class);
+        Catalog catalog = new Catalog();
+        try {
+            catalog = objectMapper.readValue(
+                    new File(path),
+                    Catalog.class);
+        } catch (IOException e) {
+            throw new InvalidCatalogException(e);
+        }
         return catalog;
     }
 }
