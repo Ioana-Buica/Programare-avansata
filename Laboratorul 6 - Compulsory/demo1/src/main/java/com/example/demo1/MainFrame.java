@@ -17,17 +17,22 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         //create the components
-        canvas = new DrawingPanel(this);
         configPanel = new ConfigPanel(this);
-        //controlPanel = new ControlPanel(this);
+        controlPanel = new ControlPanel(this);
+        canvas = new DrawingPanel(this);
 
         //arrange the components in the container (frame)
         //JFrame uses a BorderLayout by default
         add(configPanel, BorderLayout.NORTH);
+        add(controlPanel,BorderLayout.SOUTH);
         add(canvas, BorderLayout.CENTER); //this is BorderLayout.CENTER
-        //add(controlPanel,BorderLayout.SOUTH);
 
         //invoke the layout manager
+        controlPanel.setLayout(new FlowLayout());
         pack();
+    }
+    public void create(){
+        canvas = new DrawingPanel(this);
+        add(canvas, BorderLayout.CENTER);
     }
 }

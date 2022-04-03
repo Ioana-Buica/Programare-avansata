@@ -5,9 +5,11 @@ import java.awt.event.ActionEvent;
 
 public class ControlPanel extends JPanel {
     final MainFrame frame;
+
+    //create all buttons (Load, Exit, etc.)
     JButton exitBtn = new JButton("Exit");
     JButton loadBtn = new JButton("Load");
-    //create all buttons (Load, Exit, etc.)
+    JButton saveBtn = new JButton("Save");
 
     public ControlPanel(MainFrame frame) {
         this.frame = frame; init();
@@ -15,7 +17,11 @@ public class ControlPanel extends JPanel {
     private void init() {
         //change the default layout manager (just for fun)
         setLayout(new GridLayout(1, 4));
-        //add all buttons ...TODO
+
+        //add all buttons
+        add(exitBtn);
+        add(loadBtn);
+        add(saveBtn);
 
         //configure listeners for all buttons
         exitBtn.addActionListener(this::exitGame);

@@ -1,6 +1,7 @@
 package com.example.demo1;
 import javax.swing.*;
 import java.awt.*;
+import java.util.Random;
 
 public class DrawingPanel extends JPanel {
     private final MainFrame frame;
@@ -31,14 +32,18 @@ public class DrawingPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics graphics) {
         Graphics2D g = (Graphics2D) graphics;
+
         g.setColor(Color.WHITE);
         g.fillRect(0, 0, canvasWidth, canvasHeight);
         paintGrid(g);
-        //paintSticks(g);
+        paintSticks(g);
         //paintStones(g);
     }
 
     private void paintGrid(Graphics2D g) {
+        Random rand = new Random();
+        int int_random;
+
         g.setColor(Color.DARK_GRAY);
         //horizontal lines
         for (int row = 0; row < rows; row++) {
@@ -48,8 +53,15 @@ public class DrawingPanel extends JPanel {
             int y2 = y1;
             g.drawLine(x1, y1, x2, y2);
         }
-        //vertical lines TODO
-        //intersections
+        //vertical lines
+        for (int col = 0; col < cols; col++) {
+            int y1 = padY;
+            int x1 = padX + col * cellWidth;
+            int y2 = padY + boardHeight;
+            int x2 = x1;
+            g.drawLine(x1, y1, x2, y2);
+        }
+            //intersections
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 int x = padX + col * cellWidth;
@@ -59,5 +71,7 @@ public class DrawingPanel extends JPanel {
             }
         }
     }
+    private void paintSticks(Graphics2D g){
 
+    }
 }

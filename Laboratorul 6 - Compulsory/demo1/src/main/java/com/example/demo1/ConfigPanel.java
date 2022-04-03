@@ -5,10 +5,10 @@ import java.awt.event.ActionEvent;
 public class ConfigPanel extends JPanel {
     final MainFrame frame;
     JLabel label;
-    JSpinner spinner;
 
     JSpinner rows, cols;
-    int row= 10 ,col = 10;
+    int row ,col;
+
     JButton createBtn;
 
     public ConfigPanel(MainFrame frame) {
@@ -19,26 +19,27 @@ public class ConfigPanel extends JPanel {
     private void init() {
         //create the label and the spinner
         label = new JLabel("Grid size:");
-        //spinner = new JSpinner(new SpinnerNumberModel(10, 2, 100, 1));
 
         //create spinners for rows and cols, and the button
-        //int rows,cols;
         rows = new JSpinner(new SpinnerNumberModel(10, 2, 100, 1));
         cols = new JSpinner(new SpinnerNumberModel(10, 2, 100, 1));
 
         createBtn = new JButton("Create");
+        //row = col = 10;
 
         add(label); //JPanel uses FlowLayout by default
         add(rows);
         add(cols);
         add(createBtn);
+
         createBtn.addActionListener(this::saveRowsCols);
-        //...TODO
     }
 
     private void saveRowsCols(ActionEvent e) {
         row = Integer.parseInt(String.valueOf(rows.getValue()));
         col = Integer.parseInt(String.valueOf(cols.getValue()));
+        frame.create();
+        frame.setVisible(true);
     }
 
 
