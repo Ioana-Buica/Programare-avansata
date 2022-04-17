@@ -1,0 +1,21 @@
+public class Tile {
+    private final char letter;
+    private final int points;
+
+    public Tile(char letter, int points) {
+        this.letter = letter;
+        this.points = points;
+    }
+
+    public char getLetter() {
+        return this.letter;
+    }
+
+    public int getPoints() {
+        return this.points;
+    }
+
+    public String toString() {
+        return "Tile{letter=" + this.letter + ", points=" + this.points + "}";
+    }
+}
