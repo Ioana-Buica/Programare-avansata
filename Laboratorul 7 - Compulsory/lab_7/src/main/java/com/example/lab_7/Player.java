@@ -5,7 +5,7 @@ import java.util.List;
 public class Player implements Runnable {
     private String name;
     private Game game;
-    private boolean running;
+    private boolean running = true;
 
     public Player(String name) { this.name = name; }
     private boolean submitWord() throws InterruptedException {
@@ -22,14 +22,6 @@ public class Player implements Runnable {
         Thread.sleep(50); //make the player sleep 50ms;
         return true;
     }
-
-    //implement the run method;
-    @Override
-    public void run() {
-        // This is where we write the code executed by a thread
-
-    }
-
     // setters
     public void setGame(Game game) {
         this.game = game;
@@ -52,4 +44,17 @@ public class Player implements Runnable {
         return running;
     }
 
+    //implement the run method;
+    @Override
+    public synchronized void run() {
+        while (running) {
+            try {
+                if (!submitWord()) {
+                    running = false;
+                }
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 }

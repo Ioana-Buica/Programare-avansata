@@ -1,15 +1,11 @@
 package com.example.lab_7;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import com.example.lab_7.Tile;
 
 public class Bag {
-    private final Collection<Tile> letters = new ArrayList();// declare a collection for tiles;
-
+    private final List<Tile> letters = Collections.synchronizedList(new ArrayList<>());// declare a collection for tiles;
     public Bag() {
         for (char c = 'a'; c < 'z'; c++) {
             Random random = new Random();
@@ -29,7 +25,12 @@ public class Bag {
                 break;
             }
             extracted.add(letters.iterator().next());
+            letters.remove(letters.iterator().next());
         }
         return extracted;
+    }
+
+    public Collection<Tile> getLetters() {
+        return letters;
     }
 }
