@@ -19,6 +19,7 @@ public class ContinentDAO {
     }
     public Integer findByName(String name) throws SQLException {
         Connection con = Database.getConnection();
+
         try (Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(
                      "select id from continents where name='" + name + "'")) {

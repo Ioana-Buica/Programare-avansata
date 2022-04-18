@@ -4,18 +4,22 @@ import java.sql.SQLException;
 public class Main {
 
     public static void main(String[] args) throws SQLException {
+
         Database.createConnection();
 
         var continents = new ContinentDAO();
-        continents.create("Europe");
-        Database.getConnection().commit();
 
-        System.out.println(continents.findByName("Europe"));
-        //System.out.println(continents.findById(1));
+        //continents.create("Europe");
+        //Database.getConnection().commit();
 
-        Connection conn = Database.getConnection();
-        System.out.println(conn);
+        var countries = new CountryDAO();
+        int europeId = continents.findByName("Europe");
 
-        Database.closeConnection();
+        //countries.create("Romania", europeId);
+        //countries.create("Ukraine", europeId);
+        //Database.getConnection().commit();
+
+        countries.printAllCountries(europeId);
+        Database.getConnection().close();
     }
 }
