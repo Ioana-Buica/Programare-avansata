@@ -2,9 +2,7 @@
 import dictionary.Dictionary;
 import dictionary.MockDictionary;
 
-import java.io.PrintStream;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ForkJoinPool;
 
@@ -53,7 +51,8 @@ public class Game {
         game.getPlayers().get(0).available = true;
 
         String word = "qwe";
-        if(!game.getDictionary().isWord(word)){
+
+        if(!game.dictionary.isWord(word)){
             System.out.println("The word '" + word + "' wasn't found in dictionary.");
         }
         word = "true";
@@ -61,11 +60,26 @@ public class Game {
             System.out.println("The word '" + word + "' was found in dictionary.\n");
         }
 
-        game.dictionary.wordStartsWithLetter("ab");
+         game.dictionary.wordStartsWithLetter("ab");
+         System.out.println("\n");
 
          ForkFind findWord = new ForkFind(game.dictionary.my_dict,1,game.getDictionary().my_dict.size(),"ab");
          ForkJoinPool pool = new ForkJoinPool();
          pool.invoke(findWord);
+         System.out.println("\n");
+
+         game.dictionary.addWord("new");
+         System.out.println(
+                game.dictionary.my_dict.get(
+                        String.valueOf(game.dictionary.my_dict.size())
+                ));
+         System.out.println("\n");
+
+         game.dictionary.removeWord( String.valueOf(game.dictionary.my_dict.size()));
+         System.out.println(
+                game.dictionary.my_dict.get(
+                        String.valueOf(game.dictionary.my_dict.size()+1)
+                ));
          System.out.println("\n");
     }
 

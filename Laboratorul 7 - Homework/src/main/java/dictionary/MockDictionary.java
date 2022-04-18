@@ -1,6 +1,9 @@
 package dictionary;
+import java.util.Enumeration;
+import java.util.Hashtable;
 
 public class MockDictionary extends Dictionary {
+
     public MockDictionary() {
         my_dict.put("1", "your");
         my_dict.put("2", "zone");
@@ -79,4 +82,5 @@ public class MockDictionary extends Dictionary {
         my_dict.put("69", "worm");
         my_dict.put("70", "yes");
     }
+
 }

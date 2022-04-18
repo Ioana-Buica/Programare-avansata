@@ -3,6 +3,7 @@ package dictionary;
 import java.util.Hashtable;
 
 public abstract class Dictionary {
+
     public Hashtable<String, String> my_dict = new Hashtable<String, String>();
 
     public boolean isWord(String str) {
@@ -30,5 +31,14 @@ public abstract class Dictionary {
             i++;
             poz = String.valueOf(i);
         }
+    }
+
+    public void addWord(String word){
+        String poz = String.valueOf(my_dict.size()+1);
+        my_dict.put(poz, word);
+    }
+
+    public void removeWord(String poz){
+        my_dict.remove(poz);
     }
 }
