@@ -1,8 +1,12 @@
 
+import dictionary.Dictionary;
+import dictionary.MockDictionary;
+
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ForkJoinPool;
 
 public class Game {
     private final Bag bag = new Bag();
@@ -19,33 +23,27 @@ public class Game {
     }
 
     public void play() {
-        Thread t;
-        for(Iterator var1 = this.players.iterator(); var1.hasNext(); t.start()) {
-            Player player = (Player)var1.next();
-            t = new Thread(player);
+        for(Player player : players) {
+            Thread t = new Thread(player);
             if (player.getName().equals("Timer")) {
                 t.setDaemon(true);
             }
+            t.start();
         }
 
     }
 
     public void finalScore() {
-        Iterator var1 = this.players.iterator();
-
-        while(var1.hasNext()) {
-            Player player = (Player)var1.next();
+        for(Player player : players) {
             if (!player.getName().equals("Timer")) {
-                PrintStream var10000 = System.out;
-                String var10001 = player.getName();
-                var10000.println(var10001 + " : " + player.points);
+                System.out.println(player.getName() + " : " + player.points);
             }
         }
-
     }
 
     public static void main(String[] args) {
         Game game = new Game();
+
         game.addPlayer(new Player("Player 1"));
         game.addPlayer(new Player("Player 2"));
         game.addPlayer(new Player("Player 3"));
@@ -54,21 +52,33 @@ public class Game {
         game.play();
         game.getPlayers().get(0).available = true;
 
+        String word = "qwe";
+        if(!game.getDictionary().isWord(word)){
+            System.out.println("The word '" + word + "' wasn't found in dictionary.");
+        }
+        word = "true";
+        if(game.getDictionary().isWord(word)){
+            System.out.println("The word '" + word + "' was found in dictionary.\n");
+        }
+
         game.dictionary.wordStartsWithLetter("ab");
+
+         ForkFind findWord = new ForkFind(game.dictionary.my_dict,1,game.getDictionary().my_dict.size(),"ab");
+         ForkJoinPool pool = new ForkJoinPool();
+         pool.invoke(findWord);
+         System.out.println("\n");
     }
 
+    // getters
     public Bag getBag() {
         return this.bag;
     }
-
     public Board getBoard() {
         return this.board;
     }
-
     public List<Player> getPlayers() {
         return this.players;
     }
-
     public Dictionary getDictionary() {
         return dictionary;
     }

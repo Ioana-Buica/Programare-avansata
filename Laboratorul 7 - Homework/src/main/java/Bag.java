@@ -255,7 +255,6 @@ public class Bag {
             extracted.add(this.letters.iterator().next());
             this.letters.remove(this.letters.iterator().next());
         }
-
         return extracted;
     }
 

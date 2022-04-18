@@ -7,26 +7,32 @@ import java.util.TimerTask;
 public class Player implements Runnable {
     private String name;
     private Game game;
+
+    // thread
     public boolean running = true;
-    public int points;
     public boolean available = false;
+
+    public int points;
+
+    // timer
     int secondsPassed = 0;
     Timer timer = new Timer();
     TimerTask task = new TimerTask() {
         public void run() {
-            if ((Player.this.game.getPlayers().get(Player.this.game.getPlayers().size() - 2)).running) {
-                ++Player.this.secondsPassed;
-                System.out.println("Seconds passed: " + Player.this.secondsPassed);
-                if (Player.this.secondsPassed == 10) {
-                    for(int index = 0; index < Player.this.game.getPlayers().size() - 1; ++index) {
-                        Player.this.game.getPlayers().get(index).running = false;
+            if (game.getPlayers().get(game.getPlayers().size() - 2).running) {
+
+                ++secondsPassed;
+                System.out.println("Seconds passed: " + secondsPassed);
+
+                if (secondsPassed == 1) {
+                    for(int index = 0; index < game.getPlayers().size() - 1; ++index) {
+                        game.getPlayers().get(index).running = false;
                     }
                 }
             } else {
-                Player.this.game.finalScore();
-                Player.this.timer.cancel();
+                game.finalScore();
+                timer.cancel();
             }
-
         }
     };
 
@@ -35,7 +41,7 @@ public class Player implements Runnable {
     }
 
     private boolean submitWord() throws InterruptedException {
-        List<Tile> extracted = this.game.getBag().extractTiles(7);
+        List<Tile> extracted = game.getBag().extractTiles(7);
 
         if (extracted.isEmpty()) {
             return false;
@@ -48,73 +54,73 @@ public class Player implements Runnable {
                 word = word + letter.getLetter();
                 wordPoints = wordPoints + letter.getPoints();
             }
+
             this.points = this.points + (wordPoints * word.length());
-
             this.game.getBoard().addWord(this, word);
-            int position = 0;
 
-            for(Iterator var7 = this.game.getPlayers().iterator(); var7.hasNext(); ++position) {
-                Player player = (Player)var7.next();
+            int position = 0;
+            for(Player player : game.getPlayers()) {
                 if (player.getName().equals(this.name)) {
-                    if (position + 1 <= this.game.getPlayers().size() - 2) {
+                    if (position + 1 <= game.getPlayers().size() - 2) {
                         ++position;
-                        this.game.getPlayers().get(position).available = true;
+                        game.getPlayers().get(position).available = true;
                     } else {
-                        this.game.getPlayers().get(0).available = true;
+                        game.getPlayers().get(0).available = true;
                     }
                 }
+                position++;
             }
 
             return true;
         }
     }
 
+    // setters
     public void setGame(Game game) {
         this.game = game;
     }
-
     public void setRunning(boolean running) {
         this.running = running;
     }
-
     public void setName(String name) {
         this.name = name;
     }
 
+    //getters
     public String getName() {
         return this.name;
     }
-
     public Game getGame() {
         return this.game;
     }
-
     public boolean isRunning() {
         return this.running;
     }
 
     public synchronized void run() {
         if (Thread.currentThread().isDaemon()) {
-            this.timer.scheduleAtFixedRate(this.task, 1000L, 1000L);
-        } else {
-            while(this.running) {
+            this.timer.scheduleAtFixedRate(this.task, 1000, 1000);
+        }
+        else {
+            while(running) {
                 try {
-                    while(!this.available) {
+                    while(!available) {
                         try {
-                            this.wait(150L);
-                        } catch (InterruptedException var2) {
-                            var2.printStackTrace();
+                            wait(150);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
                         }
                     }
 
-                    if (!this.submitWord()) {
-                        this.running = false;
+                    if (!submitWord()) {
+                        running = false;
                     }
 
-                    this.available = false;
-                    this.notifyAll();
-                } catch (InterruptedException var3) {
-                    var3.printStackTrace();
+                    available = false;
+                    notifyAll();
+
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
                 }
             }
 
