@@ -1,13 +1,15 @@
 import java.sql.*;
 
 public class ContinentDAO {
+
+    // vedem care este id-ul max. din database (ca sa nu avem acelasi id de mai multe ori)
+    // si adugam tara cu id = maxId + 1
     public void create(String name) throws SQLException {
         Connection con = Database.getConnection();
 
         try (Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(
                      "select max(id) from continents")) {
-           // System.out.println(rs.next() ? rs.getInt(1) : null);
             rs.next();
             try (PreparedStatement pstmt = con.prepareStatement(
                     "insert into continents (id,name) values (?,?)")) {
@@ -17,6 +19,7 @@ public class ContinentDAO {
             }
         }
     }
+
     public Integer findByName(String name) throws SQLException {
         Connection con = Database.getConnection();
 
@@ -26,7 +29,6 @@ public class ContinentDAO {
             return rs.next() ? rs.getInt(1) : null;
         }
     }
-
     public String findById(int id) throws SQLException {
         Connection con = Database.getConnection();
         try (Statement stmt = con.createStatement();

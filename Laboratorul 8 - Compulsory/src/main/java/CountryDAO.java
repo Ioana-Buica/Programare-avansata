@@ -1,27 +1,30 @@
 import java.sql.*;
 
 public class CountryDAO {
-    public void create(String name, int id) throws SQLException {
+    // vedem care este id-ul max. din database (ca sa nu avem acelasi id de mai multe ori)
+    // si adugam tara cu id = maxId + 1
+    public void create(String name, int continentId) throws SQLException {
         Connection con = Database.getConnection();
 
         var continents = new ContinentDAO();
-        String nameContinent = continents.findById(id);
+        String nameContinent = continents.findById(continentId);
         try (Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(
                      "select max(id) from countries")) {
-            // System.out.println(rs.next() ? rs.getInt(1) : null);
             rs.next();
             try (PreparedStatement pstmt = con.prepareStatement(
                     "insert into countries (id,name,code,CONTINENT) values (?,?,?,?)")) {
+
                 pstmt.setInt(1,rs.getInt(1)+1);
                 pstmt.setString(2, name);
-                pstmt.setInt(3,id);
+                pstmt.setInt(3,continentId);
                 pstmt.setString(4,nameContinent);
                 pstmt.executeUpdate();
             }
         }
 
     }
+
     public Integer findByName(String name) throws SQLException {
         Connection con = Database.getConnection();
         try (Statement stmt = con.createStatement();
@@ -30,7 +33,6 @@ public class CountryDAO {
             return rs.next() ? rs.getInt(1) : null;
         }
     }
-
     public String findById(int id) throws SQLException {
         Connection con = Database.getConnection();
         try (Statement stmt = con.createStatement();
