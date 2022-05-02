@@ -1,4 +1,6 @@
-import entity.ContinentsEntity;
+import entity.EntityManagerFactoryObject;
+import entity.continent.ContinentRepository;
+import entity.continent.ContinentsEntity;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
@@ -8,28 +10,9 @@ import javax.persistence.Persistence;
 public class Main {
     public static void main(String[] args) {
 
-        EntityManagerFactory entityManagerFactory =
-                Persistence.createEntityManagerFactory(
-                        "default");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-        EntityTransaction entityTransaction = entityManager.getTransaction();
+        //EntityManagerFactoryObject.addContinent(5,"South America");
 
-        try{
-            entityTransaction.begin();
+        System.out.println(ContinentRepository.findById(1));
 
-            ContinentsEntity continent = new ContinentsEntity();
-            continent.setId(4);
-            continent.setName("North America");
-
-            entityManager.persist(continent);
-
-            entityTransaction.commit();
-        }finally{
-            if (entityTransaction.isActive()){
-                entityTransaction.rollback();
-            }
-            entityManager.close();
-            entityManagerFactory.close();
-        }
     }
 }

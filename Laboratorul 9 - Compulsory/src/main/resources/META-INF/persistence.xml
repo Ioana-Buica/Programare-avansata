@@ -5,9 +5,9 @@
              version="2.2">
     <persistence-unit name="default">
 
-        <class>entity.CitiesEntity</class>
-        <class>entity.ContinentsEntity</class>
-        <class>entity.CountriesEntity</class>
+        <class>entity.city.CitiesEntity</class>
+        <class>entity.continent.ContinentsEntity</class>
+        <class>entity.country.CountriesEntity</class>
         
         <properties>
             <property name="hibernate.connection.url" value="jdbc:oracle:thin:@localhost:1521:XE"/>
