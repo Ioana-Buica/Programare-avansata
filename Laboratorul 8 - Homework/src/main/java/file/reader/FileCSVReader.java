@@ -1,8 +1,8 @@
 package file.reader;
 
-import dao.CitiesDAO;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
+import oop.model.City;
 
 import java.io.FileReader;
 import java.util.List;
@@ -50,9 +50,8 @@ public class FileCSVReader {
                     columnNumber++;
                 }
 
-                var city = new CitiesDAO();
-
-                city.create(country,name,1,latitude,longitude);
+                var city = new City(country,name,1,latitude,longitude);
+                city.create();
             }
         }
         catch (Exception e) {
