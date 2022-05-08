@@ -22,23 +22,4 @@ public class EntityManagerFactoryObject {
         return entityManagerFactory;
     }
 
-    public static void addContinent(int id, String name){
-        try {
-            entityTransaction.begin();
-
-            ContinentsEntity continent = new ContinentsEntity();
-            continent.setId(id);
-            continent.setName(name);
-
-            entityManager.persist(continent);
-
-            entityTransaction.commit();
-        }finally {
-            if(entityTransaction.isActive()){
-                entityTransaction.rollback();
-            }
-            entityManager.close();
-            entityManagerFactory.close();
-        }
-    }
 }

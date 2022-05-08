@@ -1,15 +1,16 @@
 package entity.city;
 
+import entity.AbstractEntity;
+
 import javax.persistence.*;
-import java.math.BigInteger;
 
 @Entity
 @Table(name = "CITIES", schema = "IP_DATABASE")
-public class CitiesEntity {
+public class CitiesEntity extends AbstractEntity {
 
     @Id
     @Column(name = "ID")
-    private BigInteger id;
+    private int id;
     @Basic
     @Column(name = "COUNTRY")
     private String country;
@@ -26,11 +27,11 @@ public class CitiesEntity {
     @Column(name = "LONGITUDE")
     private Double longitude;
 
-    public BigInteger getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(BigInteger id) {
+    public void setId(int id) {
         this.id = id;
     }
 
@@ -72,33 +73,5 @@ public class CitiesEntity {
 
     public void setLongitude(Double longitude) {
         this.longitude = longitude;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        CitiesEntity that = (CitiesEntity) o;
-
-        if (id != null ? !id.equals(that.id) : that.id != null) return false;
-        if (country != null ? !country.equals(that.country) : that.country != null) return false;
-        if (name != null ? !name.equals(that.name) : that.name != null) return false;
-        if (capital != null ? !capital.equals(that.capital) : that.capital != null) return false;
-        if (latitude != null ? !latitude.equals(that.latitude) : that.latitude != null) return false;
-        if (longitude != null ? !longitude.equals(that.longitude) : that.longitude != null) return false;
-
-        return true;
-    }
-
-    @Override
-    public int hashCode() {
-        int result = id != null ? id.hashCode() : 0;
-        result = 31 * result + (country != null ? country.hashCode() : 0);
-        result = 31 * result + (name != null ? name.hashCode() : 0);
-        result = 31 * result + (capital != null ? capital.hashCode() : 0);
-        result = 31 * result + (latitude != null ? latitude.hashCode() : 0);
-        result = 31 * result + (longitude != null ? longitude.hashCode() : 0);
-        return result;
     }
 }

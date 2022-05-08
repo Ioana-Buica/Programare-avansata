@@ -1,13 +1,20 @@
 package entity.continent;
 
+import entity.AbstractEntity;
+
 import javax.persistence.*;
 import java.math.BigInteger;
 
 @Entity
-@NamedQuery(name = "ContinentById",
-        query = "SELECT c FROM ContinentsEntity c WHERE c.id= ?1")
+@NamedQueries({
+        @NamedQuery(name = "ContinentFindById",
+                query = "SELECT c FROM ContinentsEntity c WHERE c.id = ?1"),
+
+        @NamedQuery(name = "ContinentFindByName",
+                query = "select e from ContinentsEntity e where e.name = ?1")
+        })
 @Table(name = "CONTINENTS", schema = "IP_DATABASE")
-public class ContinentsEntity {
+public class ContinentsEntity extends AbstractEntity {
 
     @Id
     @Column(name = "ID")
@@ -32,4 +39,11 @@ public class ContinentsEntity {
         this.name = name;
     }
 
+    @Override
+    public String toString() {
+        return "ContinentsEntity{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                '}';
+    }
 }
