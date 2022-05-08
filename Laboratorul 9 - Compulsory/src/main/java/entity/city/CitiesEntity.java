@@ -5,6 +5,13 @@ import entity.AbstractEntity;
 import javax.persistence.*;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "CityFindById",
+                query = "SELECT c FROM CitiesEntity c WHERE c.id = ?1"),
+
+        @NamedQuery(name = "CityFindByName",
+                query = "select e from CitiesEntity e where e.name = ?1")
+})
 @Table(name = "CITIES", schema = "IP_DATABASE")
 public class CitiesEntity extends AbstractEntity {
 
@@ -19,13 +26,13 @@ public class CitiesEntity extends AbstractEntity {
     private String name;
     @Basic
     @Column(name = "CAPITAL")
-    private Boolean capital;
+    private int capital;
     @Basic
     @Column(name = "LATITUDE")
-    private Double latitude;
+    private float latitude;
     @Basic
     @Column(name = "LONGITUDE")
-    private Double longitude;
+    private float longitude;
 
     public int getId() {
         return id;
@@ -51,27 +58,39 @@ public class CitiesEntity extends AbstractEntity {
         this.name = name;
     }
 
-    public Boolean getCapital() {
+    public int getCapital() {
         return capital;
     }
 
-    public void setCapital(Boolean capital) {
+    public void setCapital(int capital) {
         this.capital = capital;
     }
 
-    public Double getLatitude() {
+    public float getLatitude() {
         return latitude;
     }
 
-    public void setLatitude(Double latitude) {
+    public void setLatitude(float latitude) {
         this.latitude = latitude;
     }
 
-    public Double getLongitude() {
+    public float getLongitude() {
         return longitude;
     }
 
-    public void setLongitude(Double longitude) {
+    public void setLongitude(float longitude) {
         this.longitude = longitude;
+    }
+
+    @Override
+    public String toString() {
+        return "CitiesEntity{" +
+                "id=" + id +
+                ", country='" + country + '\'' +
+                ", name='" + name + '\'' +
+                ", capital=" + capital +
+                ", latitude=" + latitude +
+                ", longitude=" + longitude +
+                '}';
     }
 }

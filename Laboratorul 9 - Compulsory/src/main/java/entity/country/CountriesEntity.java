@@ -4,27 +4,34 @@ import javax.persistence.*;
 import java.math.BigInteger;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "CountriesFindById",
+                query = "SELECT c FROM CountriesEntity c WHERE c.id = ?1"),
+
+        @NamedQuery(name = "CountriesFindByName",
+                query = "select e from CountriesEntity e where e.name = ?1")
+})
 @Table(name = "COUNTRIES", schema = "IP_DATABASE")
 public class CountriesEntity {
 
     @Id
     @Column(name = "ID")
-    private BigInteger id;
+    private int id;
     @Basic
     @Column(name = "NAME")
     private String name;
     @Basic
     @Column(name = "CODE")
-    private BigInteger code;
+    private int code;
     @Basic
     @Column(name = "CONTINENT")
     private String continent;
 
-    public BigInteger getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(BigInteger id) {
+    public void setId(int id) {
         this.id = id;
     }
 
@@ -36,11 +43,11 @@ public class CountriesEntity {
         this.name = name;
     }
 
-    public BigInteger getCode() {
+    public int getCode() {
         return code;
     }
 
-    public void setCode(BigInteger code) {
+    public void setCode(int code) {
         this.code = code;
     }
 
@@ -53,26 +60,12 @@ public class CountriesEntity {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        CountriesEntity that = (CountriesEntity) o;
-
-        if (id != null ? !id.equals(that.id) : that.id != null) return false;
-        if (name != null ? !name.equals(that.name) : that.name != null) return false;
-        if (code != null ? !code.equals(that.code) : that.code != null) return false;
-        if (continent != null ? !continent.equals(that.continent) : that.continent != null) return false;
-
-        return true;
-    }
-
-    @Override
-    public int hashCode() {
-        int result = id != null ? id.hashCode() : 0;
-        result = 31 * result + (name != null ? name.hashCode() : 0);
-        result = 31 * result + (code != null ? code.hashCode() : 0);
-        result = 31 * result + (continent != null ? continent.hashCode() : 0);
-        return result;
+    public String toString() {
+        return "CountriesEntity{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", code=" + code +
+                ", continent='" + continent + '\'' +
+                '}';
     }
 }
