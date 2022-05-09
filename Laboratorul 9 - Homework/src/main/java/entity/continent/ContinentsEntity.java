@@ -6,6 +6,7 @@ import entity.file.AbstractEntity;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NamedQueries({
@@ -24,6 +25,9 @@ public class ContinentsEntity extends AbstractEntity implements Serializable {
     @Basic
     @Column(name = "NAME")
     private String name;
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "id")
+    public List<CountriesEntity> countries = new ArrayList<>();
 
     public int getId() {
         return id;
