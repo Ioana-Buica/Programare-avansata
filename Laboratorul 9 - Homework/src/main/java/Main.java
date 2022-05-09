@@ -65,12 +65,8 @@ public class Main {
         System.out.println("ChocoSolver : ");
         ChocoSolverDemo.twoCitiesPopulation(8,20);
 
-        System.out.println("Create a large number of cities :");
-        for(int index = 10; index <= 20; index++){
-            var cities = new CitiesEntity();
-            cities.setId(index);
-            cityRepo.createPersist(cities);
-        }
+        System.out.println("\n\n" + "Create a large number of cities :");
+        cityRepo.createLargeNumberCities();
 
     }
 }

@@ -16,8 +16,10 @@
             <property name="hibernate.connection.password" value="IP_DATABASE"/>
 
             <property name="hibernate.show_sql" value="true"/>
+
             <property name="hibernate.generate_statistics" value="true"/>
-            <property name="hibernate.jdbc.batch_size" value="5"/>
+            <property name="hibernate.jdbc.batch_size" value="80"/>
+
 
         </properties>
     </persistence-unit>

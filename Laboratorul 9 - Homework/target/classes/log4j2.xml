@@ -19,15 +19,13 @@
         </Console>
 
     </Appenders>
+
     <Loggers>
-        <!-- Root logger referring to console appender -->
-        <Root level="info" additivity="false">
-            <AppenderRef ref="console" />
-        </Root>
 
+        <Logger name="org.hibernate.SQL_SLOW" level="info"/>
         <Logger name="org.hibernate.SQL" level="debug"/>
+        <logger name="org.hibernate.engine.internal.StatisticalLoggingSessionEventListener" level="info"/>
         <!-- <Logger name="org.hibernate.type.descriptor.sql" level="trace"/> -->
-
 
     </Loggers>
 

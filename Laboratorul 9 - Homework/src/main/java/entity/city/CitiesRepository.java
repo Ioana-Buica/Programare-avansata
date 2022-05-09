@@ -2,12 +2,16 @@ package entity.city;
 
 import entity.file.DataRepository;
 import entity.file.EntityManagerFactoryObject;
+import org.hibernate.engine.spi.SessionFactoryImplementor;
+import org.hibernate.stat.Statistics;
+import org.hibernate.stat.internal.StatisticsImpl;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.EntityTransaction;
 import javax.persistence.PersistenceContext;
 import javax.transaction.Transactional;
+import java.util.Date;
 import java.util.List;
 import java.util.Properties;
 
@@ -68,6 +72,19 @@ public class CitiesRepository extends DataRepository<CitiesEntity, Integer> {
         return entityManager.createNamedQuery("CityFindByPopulation")
                 .setParameter(1, population)
                 .getResultList();
+    }
+
+    public void createLargeNumberCities(){
+        Statistics statistics = new StatisticsImpl((SessionFactoryImplementor)entityManagerFactory);
+
+        for(int index = 260; index <= 450; index++){
+            var cities = new CitiesEntity();
+            cities.setId(index);
+            createPersist(cities);
+
+        }
+
+        System.out.println(statistics);
     }
 }
 
