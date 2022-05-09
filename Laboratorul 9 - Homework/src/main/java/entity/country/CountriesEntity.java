@@ -1,9 +1,8 @@
 package entity.country;
 
-import entity.AbstractEntity;
+import entity.file.AbstractEntity;
 
 import javax.persistence.*;
-import java.math.BigInteger;
 
 @Entity
 @NamedQueries({

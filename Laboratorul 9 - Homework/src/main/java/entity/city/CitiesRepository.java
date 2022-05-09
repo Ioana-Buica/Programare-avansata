@@ -1,8 +1,7 @@
 package entity.city;
 
-import entity.DataRepository;
-import entity.EntityManagerFactoryObject;
-import entity.continent.ContinentsEntity;
+import entity.file.DataRepository;
+import entity.file.EntityManagerFactoryObject;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
@@ -41,8 +40,7 @@ public class CitiesRepository extends DataRepository<CitiesEntity, Integer> {
 
         entityTransaction.commit();
     }
-    public void createPersist(CitiesEntity city)
-    {
+    public void createPersist(CitiesEntity city) {
         try {
             entityTransaction.begin();
             entityManager.persist(city);
@@ -53,6 +51,7 @@ public class CitiesRepository extends DataRepository<CitiesEntity, Integer> {
             entityTransaction.rollback();
         }
     }
+
     public CitiesEntity findById(int id) {
         return (CitiesEntity) entityManager.createNamedQuery("CityFindById")
                 .setParameter(1, id)
@@ -65,19 +64,10 @@ public class CitiesRepository extends DataRepository<CitiesEntity, Integer> {
                 .getResultList();
     }
 
-    public Properties hibernateProperties() {
-        Properties properties = new Properties();
-        properties.put("hibernate.jdbc.batch_size", "5");
-
-        // Other properties...
-        return properties;
+    public List findByPulation(int population){
+        return entityManager.createNamedQuery("CityFindByPopulation")
+                .setParameter(1, population)
+                .getResultList();
     }
-    // create 5 cities
-    @Transactional
-    public void createFive(CitiesEntity city){
-
-
-    }
-
 }
 

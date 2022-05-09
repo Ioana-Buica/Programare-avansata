@@ -1,8 +1,7 @@
 package entity.country;
 
-import entity.DataRepository;
-import entity.EntityManagerFactoryObject;
-import entity.continent.ContinentsEntity;
+import entity.file.DataRepository;
+import entity.file.EntityManagerFactoryObject;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;

@@ -1,16 +1,10 @@
-import entity.AbstractEntity;
-import entity.EntityManagerFactoryObject;
+import choco.solver.ChocoSolverDemo;
 import entity.city.CitiesEntity;
 import entity.city.CitiesRepository;
 import entity.continent.ContinentRepository;
 import entity.continent.ContinentsEntity;
 import entity.country.CountriesEntity;
 import entity.country.CountriesRepository;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.EntityTransaction;
-import javax.persistence.Persistence;
 
 public class Main {
     public static void main(String[] args) {
@@ -25,19 +19,20 @@ public class Main {
         System.out.println(continent + "\n");
 
         System.out.println("Find by name :");
-        System.out.println(continentRepo.findByName("Continent") + "\n");
+        System.out.println(continentRepo.findByName("Europe") + "\n");
 
         System.out.println("Find by id :");
-        System.out.println(continentRepo.findById(10) + "\n");
+        System.out.println(continentRepo.findById(1) + "\n");
 
         var city = new CitiesEntity();
         var cityRepo = new CitiesRepository();
-        city.setId(1);
+        city.setId(250);
         city.setCapital(0);
         city.setCountry("Country");
         city.setName("City");
         city.setLatitude(1234);
         city.setLongitude(1234);
+        city.setPopulation(55);
 
         System.out.println("Create city : ");
         //cityRepo.create(city);
@@ -45,14 +40,14 @@ public class Main {
         System.out.println(city + "\n");
 
         System.out.println("Find by name :");
-        System.out.println(cityRepo.findByName("City") + "\n");
+        System.out.println(cityRepo.findByName("Nauru") + "\n");
 
         System.out.println("Find by id :");
-        System.out.println(cityRepo.findById(1) + "\n");
+        System.out.println(cityRepo.findById(4) + "\n");
 
         var country = new CountriesEntity();
         var countryRepo = new CountriesRepository();
-        country.setId(11);
+        country.setId(10);
         country.setCode(10);
         country.setName("Country");
         country.setContinent("Continent");
@@ -62,10 +57,13 @@ public class Main {
         System.out.println(country + "\n");
 
         System.out.println("Find by name :");
-        System.out.println(countryRepo.findByName("Country") + "\n");
+        System.out.println(countryRepo.findByName("Romania") + "\n");
 
         System.out.println("Find by id :");
-        System.out.println(countryRepo.findById(11) + "\n");
+        System.out.println(countryRepo.findById(1) + "\n");
+
+        System.out.println("ChocoSolver : ");
+        ChocoSolverDemo.twoCitiesPopulation(8,20);
 
         System.out.println("Create a large number of cities :");
         for(int index = 10; index <= 20; index++){

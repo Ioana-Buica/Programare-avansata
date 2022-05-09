@@ -9,6 +9,15 @@
             <PatternLayout
                     pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
         </Console>
+
+        <Console name="Console-Appender" target="SYSTEM_OUT">
+            <PatternLayout>
+                <pattern>
+                    [%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n
+                </pattern>>
+            </PatternLayout>
+        </Console>
+
     </Appenders>
     <Loggers>
         <!-- Root logger referring to console appender -->
@@ -17,7 +26,8 @@
         </Root>
 
         <Logger name="org.hibernate.SQL" level="debug"/>
-        <Logger name="org.hibernate.type.descriptor.sql" level="trace"/>
+        <!-- <Logger name="org.hibernate.type.descriptor.sql" level="trace"/> -->
+
 
     </Loggers>
 

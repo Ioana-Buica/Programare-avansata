@@ -1,7 +1,7 @@
 package entity.continent;
 
-import entity.DataRepository;
-import entity.EntityManagerFactoryObject;
+import entity.file.DataRepository;
+import entity.file.EntityManagerFactoryObject;
 
 import javax.persistence.*;
 import javax.transaction.Transactional;

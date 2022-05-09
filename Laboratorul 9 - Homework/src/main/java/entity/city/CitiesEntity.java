@@ -1,12 +1,15 @@
 package entity.city;
 
-import entity.AbstractEntity;
+import entity.file.AbstractEntity;
 
 import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
 @NamedQueries({
+        @NamedQuery(name = "CityFindByPopulation",
+                query = "SELECT c FROM CitiesEntity c WHERE c.population = ?1"),
+
         @NamedQuery(name = "CityFindById",
                 query = "SELECT c FROM CitiesEntity c WHERE c.id = ?1"),
 
@@ -34,6 +37,17 @@ public class CitiesEntity extends AbstractEntity implements Serializable {
     @Basic
     @Column(name = "LONGITUDE")
     private float longitude;
+    @Basic
+    @Column(name = "POPULATION")
+    private int population;
+
+    public int getPopulation() {
+        return population;
+    }
+
+    public void setPopulation(int population) {
+        this.population = population;
+    }
 
     public int getId() {
         return id;
@@ -92,6 +106,7 @@ public class CitiesEntity extends AbstractEntity implements Serializable {
                 ", capital=" + capital +
                 ", latitude=" + latitude +
                 ", longitude=" + longitude +
+                ", population=" + population +
                 '}';
     }
 }
