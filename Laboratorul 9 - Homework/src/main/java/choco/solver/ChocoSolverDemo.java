@@ -9,6 +9,10 @@ import java.util.List;
 
 public class ChocoSolverDemo {
 
+    // Choco-Solver resolve: the total sum of their population is between two given bounds
+    // for each solution we search for the cities with a population witch match the result 
+    // after we check if a set of cities have names that start with the same letter
+    // and from different countries.
     public static void twoCitiesPopulation(int minPopulation, int maxPopulation) {
         Model model = new Model("Choco Solver");
         var cityRepo = new CitiesRepository();
@@ -16,7 +20,8 @@ public class ChocoSolverDemo {
         // Variables and their domains: x, y
         IntVar x = model.intVar("populationOne", 1, 6); //takes value in [1,6]
         IntVar y = model.intVar("populationTwo", 1, 6);
-        // Constraints: x + y = 7
+        
+        // Constraints: 
         model.arithm(x, "+", y, "<", maxPopulation).post();
         model.arithm(x, "+", y, ">", minPopulation).post();
 
