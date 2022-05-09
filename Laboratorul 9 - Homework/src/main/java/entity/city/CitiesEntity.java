@@ -1,5 +1,7 @@
 package entity.city;
 
+import entity.country.CountriesEntity;
+import entity.country.CountriesRepository;
 import entity.file.AbstractEntity;
 
 import javax.persistence.*;
@@ -22,9 +24,11 @@ public class CitiesEntity extends AbstractEntity implements Serializable {
     @Id
     @Column(name = "ID")
     private int id;
+
     @Basic
     @Column(name = "COUNTRY")
     private String country;
+
     @Basic
     @Column(name = "NAME")
     private String name;
@@ -58,7 +62,7 @@ public class CitiesEntity extends AbstractEntity implements Serializable {
     }
 
     public String getCountry() {
-        return country;
+        return this.country;
     }
 
     public void setCountry(String country) {

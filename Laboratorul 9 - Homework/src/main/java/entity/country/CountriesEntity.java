@@ -1,8 +1,11 @@
 package entity.country;
 
+import entity.continent.ContinentRepository;
+import entity.continent.ContinentsEntity;
 import entity.file.AbstractEntity;
 
 import javax.persistence.*;
+import java.io.Serializable;
 
 @Entity
 @NamedQueries({
@@ -13,7 +16,7 @@ import javax.persistence.*;
                 query = "select e from CountriesEntity e where e.name = ?1")
 })
 @Table(name = "COUNTRIES", schema = "IP_DATABASE")
-public class CountriesEntity extends AbstractEntity {
+public class CountriesEntity extends AbstractEntity implements Serializable {
 
     @Id
     @Column(name = "ID")
@@ -21,9 +24,11 @@ public class CountriesEntity extends AbstractEntity {
     @Basic
     @Column(name = "NAME")
     private String name;
-    @Basic
-    @Column(name = "CODE")
-    private int code;
+
+    @JoinColumn(name = "CODE", referencedColumnName = "ID")
+    @ManyToOne
+    private ContinentsEntity Continent;
+
     @Basic
     @Column(name = "CONTINENT")
     private String continent;
@@ -45,11 +50,12 @@ public class CountriesEntity extends AbstractEntity {
     }
 
     public int getCode() {
-        return code;
+        return Continent.getId();
     }
 
     public void setCode(int code) {
-        this.code = code;
+        ContinentRepository continentRepository = new ContinentRepository();
+        this.Continent = continentRepository.findById(code);
     }
 
     public String getContinent() {
@@ -65,7 +71,7 @@ public class CountriesEntity extends AbstractEntity {
         return "CountriesEntity{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", code=" + code +
+                ", code=" + Continent.getId() +
                 ", continent='" + continent + '\'' +
                 '}';
     }

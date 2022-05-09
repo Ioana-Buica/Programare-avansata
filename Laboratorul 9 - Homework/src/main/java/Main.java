@@ -26,7 +26,7 @@ public class Main {
 
         var city = new CitiesEntity();
         var cityRepo = new CitiesRepository();
-        city.setId(250);
+        city.setId(251);
         city.setCapital(0);
         city.setCountry("Country");
         city.setName("City");
@@ -43,7 +43,7 @@ public class Main {
         System.out.println(cityRepo.findByName("Nauru") + "\n");
 
         System.out.println("Find by id :");
-        System.out.println(cityRepo.findById(4) + "\n");
+        System.out.println(cityRepo.findById(251) + "\n");
 
         var country = new CountriesEntity();
         var countryRepo = new CountriesRepository();
@@ -60,7 +60,7 @@ public class Main {
         System.out.println(countryRepo.findByName("Romania") + "\n");
 
         System.out.println("Find by id :");
-        System.out.println(countryRepo.findById(1) + "\n");
+        System.out.println(countryRepo.findById(10) + "\n");
 
         System.out.println("ChocoSolver : ");
         ChocoSolverDemo.twoCitiesPopulation(8,20);

@@ -29,17 +29,18 @@ public class ChocoSolverDemo {
 
             for (CitiesEntity city1 : citiesOne) {
                 for (CitiesEntity city2 : citiesTwo) {
-                    if(city1.getCountry().compareTo(city2.getCountry()) != 0){
+                        if (city1.getCountry().compareTo(city2.getCountry()) != 0) {
 
-                        int result = compareFirstLetter(city1.getName(), city2.getName());
+                            int result = compareFirstLetter(city1.getName(), city2.getName());
 
-                        if(result == 0){
-                            System.out.println("\n");
-                            System.out.println(city1);
-                            System.out.println(city2);
-                            System.out.println("\n");
+                            if (result == 0) {
+                                System.out.println("\n");
+                                System.out.println(city1);
+                                System.out.println(city2);
+                                System.out.println("\n");
+                            }
                         }
-                    }
+
                 }
             }
         }

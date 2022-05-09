@@ -1,8 +1,11 @@
 package entity.continent;
 
+import entity.country.CountriesEntity;
 import entity.file.AbstractEntity;
 
 import javax.persistence.*;
+import java.io.Serializable;
+import java.util.ArrayList;
 
 @Entity
 @NamedQueries({
@@ -13,7 +16,7 @@ import javax.persistence.*;
                 query = "select e from ContinentsEntity e where e.name = ?1")
         })
 @Table(name = "CONTINENTS", schema = "IP_DATABASE")
-public class ContinentsEntity extends AbstractEntity {
+public class ContinentsEntity extends AbstractEntity implements Serializable {
 
     @Id
     @Column(name = "ID")
